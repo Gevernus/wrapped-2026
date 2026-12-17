@@ -19,7 +19,7 @@ h2{font-size:clamp(30px,5vw,64px);line-height:1.02;font-weight:900;max-width:16c
 .sub{font-size:clamp(17px,1.6vw,22px);line-height:1.45;max-width:46ch;margin-top:22px;opacity:.92}
 .note{font-size:12px;opacity:.6;margin-top:18px;max-width:70ch;line-height:1.5}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
-@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr!important}}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
 section>*{position:relative;z-index:1}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -125,7 +125,7 @@ section>*{position:relative;z-index:1}
 <section class="s-dark" data-bg="#121216" style="--slidebg:#121216">
   <div class="kicker reveal" style="color:var(--lime)">Год в цифрах</div>
   <h2 class="reveal d1">Ты не писал код.<br>Ты им <span style="color:var(--lime)">дирижировал.</span></h2>
-  <div class="stats reveal d2" style="color:#2a2a33">
+  <div class="stats reveal d2" style="color:#2a2a33;grid-template-columns:repeat(3,1fr)">
     <div class="stat" style="color:var(--ink)"><div class="num cnt" data-v="GIT_TOTAL">0</div><div class="lbl">коммитов в твоих репозиториях</div></div>
     <div class="stat" style="color:var(--ink)"><div class="num cnt" data-v="SESSIONS">0</div><div class="lbl">сессий с ИИ</div></div>
     <div class="stat" style="color:var(--ink)"><div class="num cnt" data-v="SUBS">0</div><div class="lbl">сабагентов на подхвате</div></div>
