@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrapped 2026 · Код года</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--ink:#f6f4ee;--mute:#a7a39a;--g:#1ed760;--pink:#ff4fa3;--blue:#4d7cff;--orange:#ff7a1a;--lime:#c8ff2e;--violet:#9b5cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,.big,.num{font-family:Unbounded,Manrope,system-ui,sans-serif;letter-spacing:-.02em}
+section{min-height:100vh;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center;padding:8vh 7vw;overflow:hidden}
+.kicker{font-weight:800;text-transform:uppercase;letter-spacing:.18em;font-size:13px;opacity:.85;margin-bottom:18px}
+h2{font-size:clamp(30px,5vw,64px);line-height:1.02;font-weight:900;max-width:16ch}
+.big{font-size:clamp(64px,13vw,190px);font-weight:900;line-height:.9}
+.sub{font-size:clamp(17px,1.6vw,22px);line-height:1.45;max-width:46ch;margin-top:22px;opacity:.92}
+.note{font-size:12px;opacity:.6;margin-top:18px;max-width:70ch;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
+section>*{position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.on .reveal{opacity:1;transform:none}
+.on .reveal.d1{transition-delay:.15s}.on .reveal.d2{transition-delay:.35s}.on .reveal.d3{transition-delay:.55s}.on .reveal.d4{transition-delay:.75s}
+/* slide palettes */
+.s-intro{background:radial-gradient(circle at 20% 20%,#1ed76055,transparent 50%),radial-gradient(circle at 80% 80%,#9b5cff66,transparent 50%),#0a0a0c}
+.s-green{background:var(--g);color:#06140b}
+.s-pink{background:var(--pink);color:#1a0010}
+.s-blue{background:var(--blue);color:#f4f6ff}
+.s-orange{background:var(--orange);color:#1c0b00}
+.s-lime{background:var(--lime);color:#121a00}
+.s-violet{background:var(--violet);color:#fff}
+.s-dark{background:#121216}
+.s-cream{background:#f3ecdc;color:#16140f}
+/* stat chips */
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.chip{border:2px solid currentColor;border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:34px;background:currentColor;border:2px solid currentColor;border-radius:22px;overflow:hidden}
+.stat{background:var(--slidebg,#121216);padding:22px 22px 20px}
+.stat .num{font-size:clamp(28px,3.4vw,46px);font-weight:900}
+.stat .lbl{font-size:14px;opacity:.75;margin-top:6px;line-height:1.35}
+/* ranked list */
+.rank{list-style:none;margin-top:26px;max-width:760px}
+.rank li{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid currentColor;border-color:rgba(127,127,127,.35)}
+.rank .n{font-family:Unbounded;font-weight:900;font-size:28px;opacity:.9}
+.rank .t{font-weight:800;font-size:clamp(18px,2vw,26px)}
+.rank .m{font-size:13px;opacity:.7}
+.rank .v{font-family:Unbounded;font-weight:700;font-size:16px;text-align:right}
+.bar{height:6px;border-radius:0 4px 4px 0;background:currentColor;margin-top:7px;opacity:.85;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.on .bar{transform:scaleX(1)}
+/* calendar */
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;margin-top:10px;width:100%;max-width:1100px}
+.cal div{aspect-ratio:1;border-radius:3px;background:#24242b}
+.calwrap{margin-top:26px}
+.calwrap h3{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-top:18px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);font-size:12px;opacity:.6;max-width:1100px;margin-top:6px}
+.legend{display:flex;align-items:center;gap:4px;font-size:12px;opacity:.75;margin-top:10px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* heat */
+.heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:3px;max-width:980px;margin-top:26px;font-size:11px}
+.heat div{aspect-ratio:1.25;border-radius:3px}
+.heat .lab{background:none;aspect-ratio:auto;display:flex;align-items:center;opacity:.65}
+.heat .hl{background:none;aspect-ratio:auto;text-align:center;opacity:.6}
+/* month bars */
+.mbars{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:42vh;max-width:1000px;margin-top:30px}
+.mbars .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.mbars .b{width:100%;border-radius:6px 6px 2px 2px;background:currentColor;transform-origin:bottom;transform:scaleY(0);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.on .mbars .b{transform:scaleY(1)}
+.mbars .v{font-family:Unbounded;font-weight:700;font-size:11px;margin-bottom:6px;white-space:nowrap}
+.mbars .l{font-size:12px;opacity:.7;margin-top:8px}
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:30px;max-width:1150px}
+.q{background:rgba(0,0,0,.14);border-radius:18px;padding:20px;font-weight:600;font-size:17px;line-height:1.4}
+.q small{display:block;font-weight:800;font-size:12px;opacity:.6;margin-top:10px;letter-spacing:.06em;text-transform:uppercase}
+/* versus */
+.vs{display:flex;gap:4px;height:80px;border-radius:16px;overflow:hidden;margin-top:30px;max-width:1000px}
+.vs div{display:flex;align-items:center;padding:0 20px;font-family:Unbounded;font-weight:900;font-size:clamp(16px,2.2vw,28px);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.on .vs div{transform:scaleX(1)}
+/* archetype */
+.card{border-radius:32px;padding:40px;background:linear-gradient(140deg,#1ed760,#c8ff2e 40%,#ff4fa3 75%,#9b5cff);color:#0b0b0b;max-width:560px;box-shadow:0 40px 120px rgba(255,79,163,.35)}
+.card .arch{font-family:Unbounded;font-weight:900;font-size:clamp(34px,4.4vw,58px);line-height:1}
+.trait{display:grid;grid-template-columns:1fr 60px;gap:10px;align-items:center;margin-top:14px;font-weight:800}
+.trait .tb{grid-column:1/3;height:10px;border-radius:5px;background:rgba(0,0,0,.18);overflow:hidden}
+.trait .tb span{display:block;height:100%;background:#0b0b0b;border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.on .trait .tb span{transform:scaleX(1)}
+/* share card */
+.share{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;background:#121216;border-radius:32px;padding:44px;max-width:900px;border:2px solid #2a2a33}
+.share .num{font-size:clamp(22px,3vw,38px);font-weight:900;color:var(--g)}
+.share .lbl{font-size:13px;opacity:.7;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:6px}
+.share ol{list-style:none;font-weight:800;font-size:18px;line-height:1.7}
+/* nav */
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:10}
+#dots a{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.3;mix-blend-mode:difference;transition:.3s}
+#dots a.act{opacity:1;height:22px;border-radius:4px}
+#tip{position:fixed;pointer-events:none;background:#0b0b0b;color:#fff;font-size:13px;padding:8px 11px;border-radius:9px;opacity:0;transition:opacity .12s;z-index:20;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.hint{position:absolute;bottom:4vh;left:7vw;font-size:13px;opacity:.55;font-weight:700;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.marquee{white-space:nowrap;font-family:Unbounded;font-weight:900;font-size:clamp(40px,7vw,96px);opacity:.12;position:absolute;left:0;animation:mq 40s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div id="dots"></div><div id="tip"></div>
+
+<section class="s-intro" data-bg="#0a0a0c">
+  <div class="blob" style="width:420px;height:420px;background:#1ed760;top:-80px;right:10%"></div>
+  <div class="blob" style="width:360px;height:360px;background:#ff4fa3;bottom:-60px;left:30%"></div>
+  <div class="kicker reveal">Wrapped · 2026</div>
+  <h1 class="big reveal d1">Твой год<br>в коде</h1>
+  <p class="sub reveal d2">Каждая сессия, каждый токен, каждое «давай» — с 1 января по 17 декабря. Листай вниз.</p>
+  <div class="hint">↓ листай</div>
+</section>
+
+<section class="s-green" data-bg="#1ed760">
+  <div class="kicker reveal">Сколько всего</div>
+  <h2 class="reveal d1">Через твои проекты прошло</h2>
+  <div class="big reveal d2"><span class="cnt" data-v="TOKENS_B" data-dec="1">0</span> млрд</div>
+  <p class="sub reveal d3">токенов. Это <b><span id="cachePct"></span>%</b> перечитывания кэша — ИИ снова и снова перечитывал то, что уже знает, — и <b><span id="outM"></span> млн</b> токенов, которые модели написали сами. Это примерно <b><span id="wap"></span> «Войн и миров»</b>.</p>
+  <p class="note reveal d4">Журнал токенов сохранился с 6 июля: Codex — июль–август, Claude — с октября. Сентябрьские токены не сохранились. «Война и мир» ≈ 1,3 млн токенов — оценка, не мерил.</p>
+</section>
+
+<section class="s-dark" data-bg="#121216" style="--slidebg:#121216">
+  <div class="kicker reveal" style="color:var(--lime)">Год в цифрах</div>
+  <h2 class="reveal d1">Ты не писал код.<br>Ты им <span style="color:var(--lime)">дирижировал.</span></h2>
+  <div class="stats reveal d2" style="color:#2a2a33">
+    <div class="stat" style="color:var(--ink)"><div class="num cnt" data-v="GIT_TOTAL">0</div><div class="lbl">коммитов в твоих репозиториях</div></div>
+    <div class="stat" style="color:var(--ink)"><div class="num cnt" data-v="SESSIONS">0</div><div class="lbl">сессий с ИИ</div></div>
+    <div class="stat" style="color:var(--ink)"><div class="num cnt" data-v="SUBS">0</div><div class="lbl">сабагентов на подхвате</div></div>
+    <div class="stat" style="color:var(--ink)"><div class="num cnt" data-v="PROMPTS">0</div><div class="lbl">сообщений, написанных тобой</div></div>
+    <div class="stat" style="color:var(--ink)"><div class="num cnt" data-v="CALLS">0</div><div class="lbl">ответов моделей</div></div>
+    <div class="stat" style="color:var(--ink)"><div class="num cnt" data-v="GIT_DAYS">0</div><div class="lbl">дней с коммитами</div></div>
+  </div>
+</section>
+
+<section class="s-dark" data-bg="#121216">
+  <div class="kicker reveal" style="color:var(--g)">Календарь</div>
+  <h2 class="reveal d1">Год, который<br>взорвался в ноябре</h2>
+  <div class="calwrap reveal d2">
+    <h3>Коммиты по дням</h3>
+    <div class="cal" id="calGit"></div><div class="months" id="m1"></div>
+    <h3>Токены по дням</h3>
+    <div class="cal" id="calTok"></div><div class="months" id="m2"></div>
+    <div class="legend">коммиты: 1–10 · до 100 · до 700 · больше; токены: до 200 млн · до 600 млн · до 1,5 млрд · больше &nbsp;&nbsp; меньше <i style="background:#24242b"></i><i style="background:#0d4d28"></i><i style="background:#13843f"></i><i style="background:#1ed760"></i><i style="background:#b6ffcf"></i> больше</div>
+  </div>
+  <p class="note reveal d3">Время везде по Бали (UTC+8). Наведи на клетку — покажу день.</p>
+</section>
+
+<section class="s-orange" data-bg="#ff7a1a">
+  <div class="kicker reveal">Кривая взлёта</div>
+  <h2 class="reveal d1">Январь: <span id="janC"></span> коммита.<br>Ноябрь: <span id="novC"></span>.</h2>
+  <div class="mbars reveal d2" id="mbars"></div>
+  <p class="sub reveal d3" id="growth"></p>
+</section>
+
+<section class="s-pink" data-bg="#ff4fa3">
+  <div class="kicker reveal">Твои топ-треки</div>
+  <h2 class="reveal d1">Проекты, которые ты ставил на повтор</h2>
+  <ol class="rank reveal d2" id="projects"></ol>
+</section>
+
+<section class="s-blue" data-bg="#4d7cff">
+  <div class="kicker reveal">Твои топ-артисты</div>
+  <h2 class="reveal d1">Летом ты слушал Codex.<br>Осенью — только Opus.</h2>
+  <ol class="rank reveal d2" id="models"></ol>
+  <p class="note reveal d3">Доля — от всех токенов за год.</p>
+</section>
+
+<section class="s-cream" data-bg="#f3ecdc">
+  <div class="kicker reveal">Цена вопроса</div>
+  <h2 class="reveal d1">Если бы платил<br>по счётчику API</h2>
+  <div class="big reveal d2">$<span class="cnt" data-v="COST">0</span></div>
+  <p class="sub reveal d3">Столько стоили бы твои токены Claude по прайсу API. А ещё <b><span class="cnt" data-v="LIMITS">0</span> раз</b> поток упирался в лимит подписки — и Маяк сам переключал его на другой аккаунт.</p>
+  <ol class="rank reveal d4" id="cost" style="max-width:560px"></ol>
+  <p class="note">Оценка по ценам API (claude-api, прайс от 03.11.2026), запись кэша на 5 мин ×1,25, на 1 час ×2. Codex не считал: его цен у меня нет.</p>
+</section>
+
+<section class="s-dark" data-bg="#121216">
+  <div class="kicker reveal" style="color:var(--pink)">Когда ты в ударе</div>
+  <h2 class="reveal d1">Пик — <span id="peakHour"></span>.<br>Но <span id="nightPct" style="color:var(--pink)"></span> сообщений — после полуночи.</h2>
+  <div class="heat reveal d2" id="heat"></div>
+  <p class="sub reveal d3" id="latest"></p>
+</section>
+
+<section class="s-lime" data-bg="#c8ff2e">
+  <div class="kicker reveal">Твой словарь</div>
+  <h2 class="reveal d1">Слово года — «давай»</h2>
+  <div class="grid2">
+    <div>
+      <p class="sub reveal d2">С него начинается <b><span id="davay"></span></b> твоих сообщений. Обычное сообщение — <b><span id="medLen"></span> знаков</b>, почти в каждом третьем — вопрос.</p>
+      <ol class="rank reveal d3" id="firstWords"></ol>
+    </div>
+    <div>
+      <div class="kicker reveal d2" style="margin-top:20px">Короче не бывает</div>
+      <ol class="rank reveal d3" id="short"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="s-violet" data-bg="#9b5cff">
+  <div class="kicker reveal">Мат-о-метр</div>
+  <h2 class="reveal d1"><span class="cnt" data-v="SWEAR">0</span> сообщений<br>с крепким словом</h2>
+  <p class="sub reveal d2">Это <b><span id="swearPct"></span>%</b> — то есть 97 из 100 раз ты был само терпение. Лидер чарта — «<span id="topSwear"></span>».</p>
+  <div class="quotes reveal d3" id="quotes"></div>
+</section>
+
+<section class="s-dark" data-bg="#121216">
+  <div class="marquee" style="top:8vh">МАЯК · БУДИЛЬНИК · ИНТЕГРАТОР · СУДЬЯ · МАЯК · БУДИЛЬНИК · ИНТЕГРАТОР · СУДЬЯ · </div>
+  <div class="kicker reveal" style="color:var(--orange)">Кто тебе писал</div>
+  <h2 class="reveal d1">Роботы написали тебе больше, чем ты им</h2>
+  <div class="vs reveal d2" id="vs"></div>
+  <ol class="rank reveal d3" id="robots" style="max-width:820px"></ol>
+</section>
+
+<section class="s-green" data-bg="#1ed760">
+  <div class="kicker reveal">Самый прослушиваемый инструмент</div>
+  <h2 class="reveal d1">Bash. Снова Bash.<br>И ещё <span class="cnt" data-v="BASH">0</span> раз Bash.</h2>
+  <ol class="rank reveal d2" id="tools"></ol>
+</section>
+
+<section class="s-orange" data-bg="#ff7a1a">
+  <div class="kicker reveal">Рекорды</div>
+  <h2 class="reveal d1">Дни, о которых ты вспомнишь</h2>
+  <div class="stats reveal d2" style="color:#1c0b00;--slidebg:#ff7a1a">
+    <div class="stat"><div class="num" id="rStreak"></div><div class="lbl" id="rStreakL"></div></div>
+    <div class="stat"><div class="num" id="rPeakTok"></div><div class="lbl" id="rPeakTokL"></div></div>
+    <div class="stat"><div class="num" id="rPeakP"></div><div class="lbl" id="rPeakPL"></div></div>
+    <div class="stat"><div class="num" id="rGitDay"></div><div class="lbl" id="rGitDayL"></div></div>
+  </div>
+  <p class="sub reveal d3" id="rSession"></p>
+</section>
+
+<section class="s-intro" data-bg="#0a0a0c">
+  <div class="blob" style="width:500px;height:500px;background:#ff4fa3;top:10%;left:-120px"></div>
+  <div class="blob" style="width:400px;height:400px;background:#c8ff2e;bottom:0;right:5%"></div>
+  <div class="grid2">
+    <div>
+      <div class="kicker reveal">Твой архетип 2026</div>
+      <h2 class="reveal d1">Ты — Смотритель Маяка</h2>
+      <p class="sub reveal d2">Ты построил маяк для своего флота ИИ — и стоишь на нём ночами. Сабагенты сжигают <b><span id="subPct"></span></b> токенов, роботы шлют тебе отчёты, будильники и карточки, а ты отвечаешь коротко: «давай да». Код пишут они. Курс задаёшь ты.</p>
+    </div>
+    <div class="card reveal d3">
+      <div class="kicker" style="opacity:.7">Архетип</div>
+      <div class="arch">Смотритель<br>Маяка</div>
+      <div id="traits" style="margin-top:22px"></div>
+      <p style="margin-top:20px;font-weight:700;font-size:14px;opacity:.75">Редкий тип: строит инструменты, которые управляют ИИ, который строит инструменты.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s-dark" data-bg="#121216">
+  <div class="kicker reveal" style="color:var(--g)">Итоги 2026</div>
+  <div class="share reveal d1">
+    <div><div class="lbl">Топ-проекты</div><ol id="shareP"></ol></div>
+    <div><div class="lbl">Топ-модели</div><ol id="shareM"></ol></div>
+    <div><div class="lbl">Токенов</div><div class="num" id="shareT"></div></div>
+    <div><div class="lbl">Коммитов</div><div class="num" id="shareG"></div></div>
+    <div><div class="lbl">Слово года</div><div class="num">«давай»</div></div>
+    <div><div class="lbl">Архетип</div><div class="num">Смотритель Маяка</div></div>
+  </div>
+  <p class="note reveal d2">Источники: журналы Claude Code и Codex на этом Mac (6 июля – 17 декабря), git-логи всех репозиториев в ~/GIT (весь год). Сообщения от Маяка, делегатов и будильников отделены от твоих по шаблонам начала текста. Время по Бали.</p>
+</section>
+
+<script>
+const D={"tokens": 81731945357, "kinds": {"input": 317097653, "cache_write": 1816227074, "cache_read": 79326790979, "output": 271829651}, "by_src": {"claude": 71683542838, "codex": 10048402519}, "cost": 29218, "cost_by_model": [["Opus 5.5", 26200], ["Sonnet 5.5", 1860], ["Fable 5.2", 1053]], "api_calls": 498061, "sessions": 4877, "sub_sessions": 4783, "sub_share": 0.41539439814755663, "prompts": 10787, "robots": [["Твои ответы кнопкой в Маяке", 2354], ["Делегированные задачи", 2037], ["Прочие автозадачи", 1807], ["Уведомления Маяка", 1707], ["Письма соседних сессий", 1115], ["Судьи и проверяющие", 1060], ["Дела из Telegram", 627], ["Автоперезапуски", 295], ["Будильники Маяка", 292], ["Интегратор", 284], ["Мониторы", 272], ["Плановые обходы", 164]], "robots_total": 12014, "limit_switch": 436, "median_len": 94, "q": 2988, "swear": 322, "swears_top": [["блять", 125], ["нахуй", 62], ["хуйню", 24], ["хуево", 23], ["бля", 22], ["хуйня", 19], ["пиздец", 17], ["хуита", 13]], "first_words": [["давай", 1463], ["смотри", 504], ["что", 444], ["так", 379], ["можешь", 260], ["проверь", 200], ["почему", 182], ["продолжи", 157]], "short": [["продолжи", 151], ["давай да", 146], ["да", 12], ["отправляй", 8], ["да давай", 6], ["сделал", 6], ["нет", 6], ["что ждем?", 6]], "projects": [["RouterApp", 31632139164, 1465, 1648], ["casino-payment", 15318174845, 996, 2692], ["wow-voice", 8782731835, 400, 1724], ["ai-companion", 7718341714, 375, 1735], ["~/GIT (корень)", 4883729274, 23, 667], ["pirate-game", 4057092638, 7, 128], ["game-challenge", 3822940514, 21, 478], ["T3 scratch (разовые задачи)", 1204535812, 153, 621]], "n_projects": 36, "models": [["Opus 5.5", 64225917839], ["GPT-5.6 Sol", 9063463533], ["Sonnet 5.5", 6596312028], ["Fable 5.2", 792339009], ["GPT-5.5", 735104177], ["GPT-6.1 Sol", 123760566], ["GPT-5.6 Luna", 75647046], ["Fable 5.1", 27871596]], "tools": [["Bash", 362942], ["exec (Codex)", 18460], ["Read", 15099], ["Write", 8238], ["Edit", 7142], ["t3 · ожидание фона", 7022], ["ToolSearch", 5410], ["Agent", 4593]], "day_tok": {"2026-07-06": 1051310, "2026-07-08": 45886079, "2026-07-09": 128750754, "2026-07-10": 497267525, "2026-07-12": 37226453, "2026-07-13": 4025277193, "2026-07-14": 280806454, "2026-07-15": 83071704, "2026-07-16": 219959782, "2026-07-17": 60191832, "2026-07-18": 2331994, "2026-07-20": 1484326751, "2026-07-21": 14872341, "2026-07-22": 2052992644, "2026-07-23": 15464994, "2026-07-27": 54445909, "2026-07-28": 59862228, "2026-07-29": 89813109, "2026-07-30": 18903960, "2026-07-31": 22723838, "2026-08-01": 217942191, "2026-08-02": 43456706, "2026-08-03": 350298251, "2026-08-04": 71143052, "2026-10-03": 28336538, "2026-10-04": 540309998, "2026-10-05": 2886985389, "2026-10-06": 1727730144, "2026-10-07": 640234865, "2026-10-08": 1010443091, "2026-10-09": 1384303825, "2026-10-10": 2496007878, "2026-10-11": 138698456, "2026-10-12": 273793062, "2026-10-13": 54721684, "2026-10-14": 664605203, "2026-10-15": 125618387, "2026-10-16": 18427490, "2026-10-17": 1253425923, "2026-10-18": 1106777672, "2026-10-19": 293853142, "2026-10-22": 81240873, "2026-10-23": 402027005, "2026-10-24": 1203547424, "2026-10-25": 1226413366, "2026-10-26": 1721177599, "2026-10-27": 1570132784, "2026-10-28": 598353453, "2026-10-29": 1147116870, "2026-10-30": 2753496744, "2026-10-31": 80862817, "2026-11-01": 1163993484, "2026-11-02": 1710060326, "2026-11-03": 647537861, "2026-11-04": 660319727, "2026-11-05": 573292076, "2026-11-06": 569920919, "2026-11-07": 1311015534, "2026-11-08": 1682247911, "2026-11-09": 716153543, "2026-11-10": 692065977, "2026-11-11": 595143904, "2026-11-12": 1298470214, "2026-11-13": 1257333609, "2026-11-14": 815950498, "2026-11-15": 402068613, "2026-11-16": 669928167, "2026-11-17": 1777657153, "2026-11-18": 2645363399, "2026-11-19": 1185555700, "2026-11-20": 846537658, "2026-11-21": 715179321, "2026-11-22": 815557648, "2026-11-23": 1917639411, "2026-11-24": 867343362, "2026-11-25": 993689763, "2026-11-26": 1146918175, "2026-11-27": 1103926809, "2026-11-28": 94179833, "2026-11-29": 88550178, "2026-11-30": 641681099, "2026-12-01": 1832035166, "2026-12-02": 776304821, "2026-12-03": 720683024, "2026-12-04": 642003164, "2026-12-05": 1945339542, "2026-12-06": 830149905, "2026-12-07": 963876160, "2026-12-08": 997373197, "2026-12-09": 1212897426, "2026-12-10": 1103486608, "2026-12-11": 1099327476, "2026-12-12": 174704905, "2026-12-13": 178657728, "2026-12-14": 667365469, "2026-12-15": 1347171185, "2026-12-16": 1393979195, "2026-12-17": 934599778}, "day_prompts": {"2026-07-06": 45, "2026-07-08": 24, "2026-07-09": 57, "2026-07-10": 19, "2026-07-12": 2, "2026-07-13": 30, "2026-07-14": 14, "2026-07-15": 20, "2026-07-16": 42, "2026-07-17": 25, "2026-07-18": 2, "2026-07-20": 15, "2026-07-21": 5, "2026-07-22": 50, "2026-07-23": 6, "2026-07-27": 23, "2026-07-28": 29, "2026-07-29": 41, "2026-07-30": 23, "2026-07-31": 12, "2026-08-01": 54, "2026-08-02": 10, "2026-08-03": 29, "2026-08-04": 14, "2026-10-03": 9, "2026-10-04": 55, "2026-10-05": 67, "2026-10-06": 37, "2026-10-07": 19, "2026-10-08": 6, "2026-10-09": 13, "2026-10-10": 20, "2026-10-11": 4, "2026-10-12": 9, "2026-10-13": 12, "2026-10-14": 30, "2026-10-15": 6, "2026-10-16": 6, "2026-10-17": 42, "2026-10-18": 18, "2026-10-19": 1, "2026-10-22": 6, "2026-10-23": 50, "2026-10-24": 81, "2026-10-25": 40, "2026-10-26": 98, "2026-10-27": 65, "2026-10-28": 55, "2026-10-29": 53, "2026-10-30": 22, "2026-10-31": 19, "2026-11-01": 95, "2026-11-02": 162, "2026-11-03": 199, "2026-11-04": 221, "2026-11-05": 137, "2026-11-06": 130, "2026-11-07": 140, "2026-11-08": 172, "2026-11-09": 174, "2026-11-10": 175, "2026-11-11": 208, "2026-11-12": 323, "2026-11-13": 107, "2026-11-14": 99, "2026-11-15": 69, "2026-11-16": 149, "2026-11-17": 439, "2026-11-18": 484, "2026-11-19": 253, "2026-11-20": 208, "2026-11-21": 181, "2026-11-22": 172, "2026-11-23": 353, "2026-11-24": 204, "2026-11-25": 226, "2026-11-26": 204, "2026-11-27": 319, "2026-11-28": 23, "2026-11-29": 52, "2026-11-30": 167, "2026-12-01": 395, "2026-12-02": 154, "2026-12-03": 185, "2026-12-04": 110, "2026-12-05": 314, "2026-12-06": 92, "2026-12-07": 185, "2026-12-08": 192, "2026-12-09": 180, "2026-12-10": 229, "2026-12-11": 229, "2026-12-12": 61, "2026-12-13": 45, "2026-12-14": 163, "2026-12-15": 263, "2026-12-16": 478, "2026-12-17": 233}, "hour_wd": [[71, 52, 38, 30, 17, 15, 14, 10, 5, 10, 20, 47, 127, 122, 116, 184, 146, 120, 109, 129, 77, 80, 47, 84], [55, 45, 21, 73, 30, 18, 9, 7, 14, 7, 35, 100, 113, 157, 126, 117, 178, 163, 148, 109, 98, 131, 143, 146], [111, 28, 33, 22, 13, 13, 3, 22, 6, 11, 39, 99, 191, 185, 243, 135, 165, 181, 146, 95, 84, 105, 130, 130], [102, 79, 85, 37, 34, 5, 5, 3, 1, 0, 30, 67, 126, 91, 158, 94, 154, 116, 155, 90, 88, 105, 102, 36], [56, 44, 83, 91, 36, 8, 7, 2, 2, 5, 30, 55, 91, 119, 101, 83, 56, 56, 46, 42, 35, 62, 85, 55], [55, 83, 79, 67, 53, 28, 19, 16, 17, 6, 11, 34, 56, 61, 91, 59, 71, 41, 26, 17, 9, 10, 42, 94], [63, 32, 25, 23, 6, 0, 1, 1, 4, 0, 22, 30, 28, 54, 78, 51, 47, 88, 52, 25, 48, 40, 44, 64]], "hour_prompts": [513, 363, 364, 343, 189, 87, 58, 61, 49, 39, 187, 432, 732, 789, 913, 723, 817, 765, 682, 507, 439, 533, 593, 609], "weekday": [1670, 2043, 2190, 1763, 1250, 1045, 826], "night": 0.1642718086585705, "streak": 57, "streak_end": "2026-12-17", "active_days": 98, "peak_day": ["2026-07-13", 4025277193], "peak_prompt_day": ["2026-11-18", 484], "top_session": [3411433440, 720.4, "~/GIT (корень)", "2026-10-03T04:56:31.972Z", "claude", "Можешь поресерчить могу ли я с клод кодом сделать такой сетап чтобы решить мою проблему. Вот у меня запущено посмотри сколько сессий и почит"], "latest": ["2026-12-05 04:59", "а как щас дела?"], "git_day": {"2026-03-10": 1, "2026-02-27": 10, "2026-02-26": 15, "2026-02-25": 1, "2026-02-24": 9, "2026-02-23": 1, "2026-02-22": 7, "2026-02-20": 12, "2026-02-19": 1, "2026-02-14": 11, "2026-02-12": 8, "2026-02-11": 2, "2026-02-10": 1, "2026-02-09": 10, "2026-02-08": 12, "2026-02-07": 9, "2026-02-04": 8, "2026-11-03": 455, "2026-09-25": 2, "2026-09-22": 9, "2026-09-18": 34, "2026-09-16": 1, "2026-08-19": 1, "2026-08-18": 3, "2026-08-17": 1, "2026-06-08": 13, "2026-04-28": 22, "2026-09-17": 1, "2026-01-27": 1, "2026-12-17": 591, "2026-12-16": 1194, "2026-12-15": 1107, "2026-12-14": 596, "2026-12-13": 210, "2026-12-12": 239, "2026-12-11": 1082, "2026-12-10": 1325, "2026-12-09": 1015, "2026-12-08": 885, "2026-12-07": 711, "2026-12-06": 515, "2026-12-05": 1035, "2026-12-04": 790, "2026-12-03": 713, "2026-12-02": 590, "2026-12-01": 1587, "2026-11-30": 694, "2026-11-29": 209, "2026-11-28": 109, "2026-11-27": 1279, "2026-11-26": 1039, "2026-11-25": 685, "2026-11-24": 818, "2026-11-23": 1800, "2026-11-22": 841, "2026-11-21": 790, "2026-11-20": 754, "2026-11-19": 1095, "2026-11-18": 1595, "2026-11-17": 1821, "2026-11-16": 936, "2026-11-15": 562, "2026-11-14": 1205, "2026-11-13": 1647, "2026-11-12": 1421, "2026-11-11": 525, "2026-11-10": 747, "2026-11-09": 731, "2026-11-08": 788, "2026-11-07": 412, "2026-11-06": 369, "2026-11-05": 494, "2026-11-04": 501, "2026-11-02": 563, "2026-11-01": 79, "2026-10-30": 28, "2026-10-29": 31, "2026-10-28": 34, "2026-10-27": 48, "2026-10-26": 44, "2026-10-25": 22, "2026-10-24": 38, "2026-10-23": 53, "2026-10-19": 116, "2026-10-18": 53, "2026-10-17": 62, "2026-10-15": 48, "2026-10-14": 3, "2026-10-11": 20, "2026-10-10": 18, "2026-10-09": 13, "2026-10-08": 24, "2026-10-07": 18, "2026-10-06": 15, "2026-10-05": 47, "2026-10-04": 37, "2026-08-07": 1, "2026-08-06": 1, "2026-08-05": 4, "2026-08-03": 2, "2026-07-31": 10, "2026-07-30": 8, "2026-07-28": 4, "2026-07-24": 3, "2026-07-23": 4, "2026-07-21": 23, "2026-07-20": 10, "2026-07-19": 23, "2026-07-18": 4, "2026-07-17": 10, "2026-07-16": 3, "2026-07-15": 11, "2026-07-14": 13, "2026-07-12": 8, "2026-07-11": 24, "2026-07-10": 17, "2026-07-09": 9, "2026-07-08": 11, "2026-07-07": 7, "2026-07-06": 14, "2026-07-02": 43, "2026-07-03": 6, "2026-07-01": 21, "2026-06-30": 14, "2026-06-29": 2, "2026-06-28": 7, "2026-06-27": 2, "2026-06-26": 15, "2026-06-25": 3, "2026-06-24": 24, "2026-06-23": 6, "2026-06-22": 7, "2026-06-21": 13, "2026-06-20": 14, "2026-06-19": 17, "2026-06-18": 27, "2026-06-17": 11, "2026-06-16": 15, "2026-06-12": 4, "2026-06-11": 7, "2026-06-10": 13, "2026-06-09": 35, "2026-06-07": 8, "2026-06-06": 1, "2026-06-05": 11, "2026-06-04": 15, "2026-06-03": 21, "2026-06-02": 6, "2026-06-01": 17, "2026-05-30": 2, "2026-05-29": 13, "2026-05-26": 3, "2026-05-25": 5, "2026-05-24": 10, "2026-05-22": 10, "2026-05-21": 11, "2026-05-20": 2, "2026-05-18": 22, "2026-05-12": 19, "2026-02-06": 6, "2026-02-05": 8, "2026-10-22": 124, "2026-10-21": 207, "2026-10-20": 97, "2026-10-16": 45, "2026-09-26": 2, "2026-09-01": 1, "2026-08-31": 1, "2026-05-28": 4, "2026-03-25": 5, "2026-03-24": 14, "2026-09-30": 13, "2026-09-29": 247, "2026-09-28": 33, "2026-09-07": 33, "2026-09-05": 5, "2026-09-04": 2, "2026-05-13": 2, "2026-05-07": 1, "2026-05-05": 3, "2026-05-04": 5, "2026-04-30": 4, "2026-04-29": 11, "2026-04-27": 2, "2026-04-23": 2, "2026-04-22": 4, "2026-04-21": 4, "2026-04-20": 36, "2026-04-17": 10, "2026-04-16": 8, "2026-04-15": 11, "2026-04-14": 7, "2026-04-10": 4, "2026-08-27": 1, "2026-10-03": 2, "2026-09-24": 8, "2026-09-09": 24, "2026-09-08": 18, "2026-09-06": 2, "2026-08-04": 2, "2026-07-29": 1, "2026-07-13": 3, "2026-01-05": 4, "2026-01-28": 16, "2026-04-07": 4, "2026-03-30": 14, "2026-03-29": 5, "2026-03-27": 17, "2026-03-26": 9, "2026-03-23": 6, "2026-03-22": 5, "2026-03-17": 2, "2026-04-09": 1, "2026-04-06": 9, "2026-04-05": 29, "2026-04-04": 32, "2026-04-03": 9, "2026-04-02": 10, "2026-04-01": 10, "2026-03-31": 14, "2026-03-28": 2, "2026-06-15": 6, "2026-05-27": 1, "2026-03-02": 1, "2026-02-28": 2, "2026-02-01": 2, "2026-01-31": 1, "2026-01-15": 4, "2026-01-13": 6}, "git_month": {"03": 95, "02": 135, "11": 24964, "09": 435, "08": 17, "06": 334, "04": 229, "01": 32, "12": 14185, "10": 1247, "07": 290, "05": 113}, "git_total": 42076, "git_repo": [["RouterApp", 12471], ["wow-voice", 8282], ["casino-payment", 7102], ["ai-companion", 6876], ["jobpilot", 2244], ["game-challenge", 1212], ["ai-fashion", 688], ["social-media", 616]], "git_days": 229, "month_tok": {"2026-07": 9195226854, "2026-08": 682840200, "2026-10": 25428641682, "2026-11": 29605281872, "2026-12": 16819954749}};
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const $=id=>document.getElementById(id);
+const tip=$('tip');
+function showTip(e,t){tip.textContent=t;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY-36)+'px'}
+document.addEventListener('mouseover',e=>{const t=e.target.dataset&&e.target.dataset.tip;if(!t)tip.style.opacity=0});
+document.addEventListener('mousemove',e=>{const t=e.target.dataset&&e.target.dataset.tip;if(t)showTip(e,t)});
+
+// counters
+const V={TOKENS_B:D.tokens/1e9,GIT_TOTAL:D.git_total,SESSIONS:D.sessions,SUBS:D.sub_sessions,PROMPTS:D.prompts,CALLS:D.api_calls,GIT_DAYS:D.git_days,COST:D.cost,LIMITS:D.limit_switch,SWEAR:D.swear,BASH:(D.tools.find(t=>t[0]==='Bash')||[0,0])[1]};
+document.querySelectorAll('.cnt').forEach(el=>{el.dataset.target=V[el.dataset.v]});
+function runCount(el){const T=+el.dataset.target,dec=+(el.dataset.dec||0),t0=performance.now(),dur=1600;
+  (function f(t){const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=(T*e).toLocaleString('ru-RU',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(f)})(t0)}
+
+// slide 2
+const k=D.kinds;$('cachePct').textContent=Math.round(k.cache_read/D.tokens*100);
+$('outM').textContent=fmt(k.output/1e6);$('wap').textContent=fmt(k.output/1.3e6);
+
+// calendars
+const seq=['#24242b','#0d4d28','#13843f','#1ed760','#b6ffcf'];
+function calendar(el,mel,map,unit,th){
+  const start=new Date(Date.UTC(2026,0,1)),vals=Object.values(map).filter(v=>v>0).sort((a,b)=>a-b);
+  
+  const pad=(start.getUTCDay()+6)%7;for(let i=0;i<pad;i++){const c=document.createElement('div');c.style.visibility='hidden';el.appendChild(c)}
+  for(let d=0;d<365;d++){const dt=new Date(start.getTime()+d*864e5),key=dt.toISOString().slice(0,10),v=map[key]||0;
+    const c=document.createElement('div');let lv=v<=0?0:v<=th[0]?1:v<=th[1]?2:v<=th[2]?3:4;c.style.background=seq[lv];
+    c.dataset.tip=dt.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+': '+(v?unit(v):'тишина');el.appendChild(c)}
+  'янв фев мар апр май июн июл авг сен окт ноя дек'.split(' ').forEach(m=>{const s=document.createElement('span');s.textContent=m;mel.appendChild(s)});
+}
+calendar($('calGit'),$('m1'),D.git_day,v=>fmt(v)+' коммитов',[10,100,700]);
+calendar($('calTok'),$('m2'),D.day_tok,v=>(v/1e6).toLocaleString('ru-RU',{maximumFractionDigits:0})+' млн токенов',[2e8,6e8,1.5e9]);
+
+// month bars
+const gm=D.git_month,mn='янв фев мар апр май июн июл авг сен окт ноя дек'.split(' ');
+const mx=Math.max(...Object.values(gm));
+$('janC').textContent=fmt(gm['01']||0);$('novC').textContent=fmt(gm['11']||0);
+mn.forEach((m,i)=>{const v=gm[String(i+1).padStart(2,'0')]||0;const c=document.createElement('div');c.className='col';
+  c.innerHTML=`<div class="v">${v>=1000?(v/1000).toFixed(1).replace('.',',')+'k':v}</div><div class="b" style="height:${Math.max(v/mx*100,.6)}%;transition-delay:${i*60}ms" data-tip="${m}: ${fmt(v)} коммитов"></div><div class="l">${m}</div>`;$('mbars').appendChild(c)});
+$('growth').innerHTML=`В ${Math.round((gm['11']||0)/(gm['01']||1))} раз больше. До сентября — тихие сотни коммитов в месяц. 4 октября — первый коммит Маяка, а в ноябре уже 59% его коммитов подписаны не тобой, а T3 Code.`;
+
+// ranked lists
+function rank(el,rows,{val,sub,max}){const M=max||Math.max(...rows.map(r=>r[1]));
+  rows.forEach((r,i)=>{const li=document.createElement('li');li.innerHTML=`<span class="n">${i+1}</span><div><div class="t">${r[0]}</div>${sub?`<div class="m">${sub(r)}</div>`:''}<div class="bar" style="width:${r[1]/M*100}%;transition-delay:${200+i*90}ms"></div></div><span class="v">${val(r)}</span>`;el.appendChild(li)})}
+const PN={'RouterApp':'Маяк (RouterApp)','~/GIT (корень)':'~/GIT — штаб','T3 scratch (разовые задачи)':'Разовые задачи'};
+rank($('projects'),D.projects.slice(0,6).map(p=>[PN[p[0]]||p[0],p[1],p[2],p[3]]),{val:r=>(r[1]/1e9).toFixed(1).replace('.',',')+' млрд',sub:r=>`${fmt(r[2])} сессий · ${fmt(r[3])} твоих сообщений`});
+rank($('models'),D.models.slice(0,6),{val:r=>(r[1]/D.tokens*100).toFixed(1).replace('.',',')+'%',sub:r=>(r[1]/1e9).toFixed(1).replace('.',',')+' млрд токенов'});
+rank($('cost'),D.cost_by_model,{val:r=>'$'+fmt(r[1])});
+rank($('firstWords'),D.first_words.slice(0,5),{val:r=>fmt(r[1])});
+rank($('short'),D.short.slice(0,6).map(r=>['«'+r[0]+'»',r[1]]),{val:r=>fmt(r[1])+'×'});
+rank($('tools'),D.tools.slice(0,7),{val:r=>fmt(r[1])});
+$('davay').textContent=fmt(D.first_words[0][1]);$('medLen').textContent=D.median_len;
+
+// heat
+const wd=['пн','вт','ср','чт','пт','сб','вс'],H=D.hour_wd,hm=Math.max(...H.flat());
+const hp=D.hour_prompts,ph=hp.indexOf(Math.max(...hp));$('peakHour').textContent=ph+':00';
+$('nightPct').textContent=Math.round(D.night*100)+'%';
+const heat=$('heat');heat.appendChild(Object.assign(document.createElement('div'),{className:'lab'}));
+for(let h=0;h<24;h++){const d=document.createElement('div');d.className='hl';d.textContent=h%3?'':h;heat.appendChild(d)}
+const pinkSeq=['#24242b','#4a1733','#8a2160','#ff4fa3','#ffc2df'];
+H.forEach((row,w)=>{const l=document.createElement('div');l.className='lab';l.textContent=wd[w];heat.appendChild(l);
+  row.forEach((v,h)=>{const c=document.createElement('div'),r=v/hm;c.style.background=pinkSeq[v==0?0:r<.15?1:r<.4?2:r<.75?3:4];c.dataset.tip=`${wd[w]}, ${h}:00 — ${fmt(v)} сообщений`;heat.appendChild(c)})});
+$('latest').innerHTML=`Самое позднее сообщение года ушло в <b>${D.latest[0].slice(11)}</b> по Бали: «${D.latest[1]}»`;
+
+// swear
+$('swearPct').textContent=(D.swear/D.prompts*100).toFixed(1).replace('.',',');$('topSwear').textContent=D.swears_top[0][0];
+[['Ну блять петух на него не нападал. Он сам на него напал','wow-voice · 16 ноября'],
+ ['Ну вот и чо ща запустим дип ресерч и ты хуйни опять насоветуешь','8 декабря'],
+ ['Бля а можно чтобы без спрашивания разрешений?','1 ноября, 23:30'],
+ ['пиздец дошел до фиста а не вижу как летят в меня звезды под музыку','game-challenge · 26 октября']
+].forEach(([t,s])=>{const q=document.createElement('div');q.className='q';q.innerHTML=`«${t}»<small>${s}</small>`;$('quotes').appendChild(q)});
+
+// robots
+const tot=D.prompts+D.robots_total;
+$('vs').innerHTML=`<div style="background:var(--g);color:#06140b;width:${D.prompts/tot*100}%">ты · ${fmt(D.prompts)}</div><div style="background:var(--orange);color:#1c0b00;width:${D.robots_total/tot*100}%;transition-delay:.2s">роботы · ${fmt(D.robots_total)}</div>`;
+rank($('robots'),D.robots.slice(0,7),{val:r=>fmt(r[1])});
+
+// records
+const dl=s=>new Date(s+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+$('rStreak').textContent=D.streak+' дней';$('rStreakL').textContent='подряд с ИИ — и серия всё ещё идёт';
+$('rPeakTok').textContent=(D.peak_day[1]/1e9).toFixed(1).replace('.',',')+' млрд';$('rPeakTokL').textContent='токенов за один день — '+dl(D.peak_day[0])+', Codex и casino-payment';
+$('rPeakP').textContent=D.peak_prompt_day[1];$('rPeakPL').textContent='твоих сообщений за день — '+dl(D.peak_prompt_day[0]);
+const gtop=Object.entries(D.git_day).sort((a,b)=>b[1]-a[1])[0];$('rGitDay').textContent=fmt(gtop[1]);$('rGitDayL').textContent='коммитов за день — '+dl(gtop[0]);
+const ts=D.top_session;$('rSession').innerHTML=`Самая прожорливая сессия года: <b>${(ts[0]/1e9).toFixed(1).replace('.',',')} млрд токенов</b>, жила ${Math.round(ts[1]/24)} дней. Началась ${dl(ts[3].slice(0,10))} с вопроса: «${ts[5].slice(0,110)}…» Через день в RouterApp появился первый коммит Маяка.`;
+
+// archetype
+$('subPct').textContent=Math.round(D.sub_share*100)+'%';
+[['Дирижёр роя',Math.round(D.sub_share*100),'сабагенты, % токенов'],
+ ['Ночной дозор',Math.round(D.night*100),'сообщений после полуночи'],
+ ['Сила «давай»',Math.round(D.first_words[0][1]/D.prompts*100),'сообщений начинаются с «давай»'],
+ ['Многостаночник',D.n_projects,'проектов за год'],
+].forEach(([n,v,l],i)=>{const d=document.createElement('div');d.className='trait';
+  d.innerHTML=`<span>${n}<br><small style="font-weight:600;opacity:.65">${l}</small></span><span style="text-align:right;font-family:Unbounded">${v}${i<3?'%':''}</span><div class="tb"><span style="width:${Math.min(i<3?v*1.6:v*2,100)}%;transition-delay:${.3+i*.15}s"></span></div>`;$('traits').appendChild(d)});
+
+// share
+D.projects.slice(0,5).forEach(p=>{const li=document.createElement('li');li.textContent=PN[p[0]]||p[0];$('shareP').appendChild(li)});
+D.models.slice(0,5).forEach(p=>{const li=document.createElement('li');li.textContent=p[0];$('shareM').appendChild(li)});
+$('shareT').textContent=(D.tokens/1e9).toFixed(1).replace('.',',')+' млрд';$('shareG').textContent=fmt(D.git_total);
+
+// observers + dots
+const secs=[...document.querySelectorAll('section')],dots=$('dots');
+secs.forEach((s,i)=>{const a=document.createElement('a');a.href='#';a.onclick=e=>{e.preventDefault();s.scrollIntoView()};dots.appendChild(a)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=e.target;s.classList.add('on');
+  dots.children[secs.indexOf(s)].classList.add('act');s.querySelectorAll('.cnt').forEach(el=>{if(!el.dataset.done){el.dataset.done=1;runCount(el)}})}
+  else dots.children[secs.indexOf(e.target)].classList.remove('act')}),{threshold:.45});
+secs.forEach(s=>io.observe(s));
+if(location.hash.startsWith('#static')){secs.forEach(s=>{s.classList.add('on');s.querySelectorAll('.cnt').forEach(el=>el.textContent=(+el.dataset.target).toLocaleString('ru-RU',{maximumFractionDigits:+(el.dataset.dec||0),minimumFractionDigits:+(el.dataset.dec||0)}))});document.documentElement.style.scrollSnapType='none';const n=+location.hash.split('-')[1];if(n)setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';secs[n].scrollIntoView()},50)}
+document.addEventListener('keydown',e=>{const i=secs.findIndex(s=>s.getBoundingClientRect().top>-innerHeight/2);
+  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();(secs[i+1]||secs[i]).scrollIntoView()}
+  if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();(secs[i-1]||secs[0]).scrollIntoView()}});
+</script>
+</body>
+</html>
